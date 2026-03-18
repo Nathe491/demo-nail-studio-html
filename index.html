@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=390, initial-scale=1.0, maximum-scale=5.0">
+<title>NΛIL STUDIO — Design ongulaire · Le Moule, Guadeloupe</title>
+<meta name="description" content="Nail Studio, styliste ongulaire au Moule, Guadeloupe. Pose gel & résine, Gel-X, nail art sur mesure, french revisitée, beauté du regard et strass dentaire.">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wght@400;500;600;700;800;900&family=Outfit:wght@200;300;400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ═══════════════════════════════════════════════════════════
+   NΛIL STUDIO — DESIGN SYSTEM
+   Mobile-first · 390px · Fond noir monumental
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── Tokens ── */
+:root {
+  --black:        #0D0D0D;
+  --black-card:   #161616;
+  --black-alt:    #111111;
+  --grey-border:  #2A2A2A;
+  --grey-text:    rgba(255,255,255,0.4);
+  --violet:       #6B3FA0;
+  --violet-glow:  #8B5FC0;
+  --violet-muted: rgba(107,63,160,0.15);
+  --gold:         #C9A050;
+  --gold-soft:    #D4B06A;
+  --gold-dim:     rgba(201,160,80,0.12);
+  --rose:         #E8B4C0;
+  --rose-muted:   rgba(232,180,192,0.15);
+  --white:        #FFFFFF;
+  --white-90:     rgba(255,255,255,0.9);
+  --white-60:     rgba(255,255,255,0.6);
+  --white-30:     rgba(255,255,255,0.3);
+  --white-10:     rgba(255,255,255,0.06);
+
+  --font-display: 'Anybody', system-ui, sans-serif;
+  --font-body:    'Outfit', system-ui, sans-serif;
+
+  --section-py:   80px;
+  --content-px:   24px;
+  --card-radius:  6px;
+  --btn-radius:   4px;
+}
+
+/* ── Reset ── */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 15px;
+  line-height: 1.65;
+  overflow-x: hidden;
+  max-width: 390px;
+  margin: 0 auto;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* ── Scroll animations ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger children */
+.stagger > .reveal:nth-child(1) { transition-delay: 0s; }
+.stagger > .reveal:nth-child(2) { transition-delay: 0.1s; }
+.stagger > .reveal:nth-child(3) { transition-delay: 0.2s; }
+.stagger > .reveal:nth-child(4) { transition-delay: 0.3s; }
+.stagger > .reveal:nth-child(5) { transition-delay: 0.4s; }
+.stagger > .reveal:nth-child(6) { transition-delay: 0.5s; }
+
+/* ── Section title pattern ── */
+.section-label {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 28px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--white);
+  line-height: 1.2;
+}
+
+.section-divider {
+  width: 40px;
+  height: 1px;
+  background: var(--gold);
+  margin: 20px auto 0;
+}
+
+
+/* ═══════════════════════════════════════════════════════════
+   1. HERO
+   ═══════════════════════════════════════════════════════════ */
+.hero {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  padding: 60px var(--content-px);
+  background: var(--black);
+}
+
+/* Diagonal line texture */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 80px,
+    rgba(255,255,255,0.008) 80px,
+    rgba(255,255,255,0.008) 81px
+  );
+  opacity: 0;
+  animation: fadeIn 2s ease 0.5s forwards;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-logo-frame {
+  position: relative;
+  padding: 24px 0;
+  opacity: 0;
+  animation: fadeUp 1s ease 0.2s forwards;
+}
+
+.hero-logo-frame::before,
+.hero-logo-frame::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 1px;
+  width: 0;
+  background: var(--gold);
+  animation: lineExpand 1.2s ease 0.7s forwards;
+}
+
+.hero-logo-frame::before { top: 0; }
+.hero-logo-frame::after { bottom: 0; }
+
+.hero-logo {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 56px;
+  letter-spacing: 10px;
+  color: var(--white);
+  line-height: 1;
+}
+
+.hero-line {
+  width: 40px;
+  height: 1px;
+  background: var(--gold);
+  margin: 0 auto;
+  opacity: 0;
+  animation: lineReveal 1s ease 0.8s forwards;
+}
+
+.hero-subtitle {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 12px;
+  letter-spacing: 3.5px;
+  text-transform: uppercase;
+  color: var(--rose);
+  margin-top: 20px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 1s forwards;
+}
+
+.hero-location {
+  font-family: var(--font-body);
+  font-weight: 200;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--white-30);
+  margin-top: 8px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 1.15s forwards;
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 40px;
+  padding: 16px 36px;
+  min-height: 52px;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border-radius: var(--btn-radius);
+  background: transparent;
+  color: var(--white);
+  border: 1px solid var(--violet);
+  transition: all 0.4s ease;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 1.3s forwards;
+}
+
+.hero-cta:active {
+  background: var(--violet);
+  border-color: var(--violet);
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 1.6s forwards;
+}
+
+.hero-scroll span {
+  font-family: var(--font-body);
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--white-30);
+}
+
+.hero-scroll .scroll-line {
+  width: 1px;
+  height: 30px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  animation: scrollPulse 2s ease infinite;
+}
+
+
+/* ═══════════════════════════════════════════════════════════
+   2. PRESTATIONS
+   ═══════════════════════════════════════════════════════════ */
+.prestations {
+  padding: var(--section-py) var(--content-px);
+  background: var(--black-alt);
+}
+
+.prestations-header {
+  margin-bottom: 40px;
+}
+
+.prestations-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.presta-card {
+  background: var(--black-card);
+  border: 1px solid var(--grey-border);
+  border-radius: var(--card-radius);
+  padding: 28px 24px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s ease;
+}
+
+.presta-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--violet-muted), transparent);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.presta-card:active::before {
+  opacity: 1;
+}
+
+.presta-card:active {
+  border-color: rgba(107,63,160,0.3);
+}
+
+.presta-icon {
+  font-size: 28px;
+  margin-bottom: 14px;
+  display: block;
+}
+
+.presta-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+
+.presta-desc {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--white-60);
+  margin-bottom: 20px;
+}
+
+.presta-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  min-height: 48px;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border: 1px solid var(--violet);
+  border-radius: var(--btn-radius);
+  color: var(--white);
+  background: transparent;
+  transition: all 0.3s ease;
+}
+
+.presta-cta:active {
+  background: var(--violet);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   3. GALERIE
+   ═══════════════════════════════════════════════════════════ */
+.galerie {
+  padding: var(--section-py) var(--content-px);
+  background: var(--black);
+}
+
+.galerie-header {
+  margin-bottom: 36px;
+}
+
+.galerie-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.galerie-item {
+  aspect-ratio: 1;
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  position: relative;
+  background: var(--black-card);
+}
+
+.galerie-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.galerie-item:active img {
+  transform: scale(1.05);
+}
+
+/* Subtle overlay gradient */
+.galerie-item::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 60%, rgba(13,13,13,0.4) 100%);
+  pointer-events: none;
+}
+
+
+/* ═══════════════════════════════════════════════════════════
+   4. AVIS CLIENTS
+   ═══════════════════════════════════════════════════════════ */
+.avis {
+  padding: var(--section-py) var(--content-px);
+  background: var(--black-alt);
+}
+
+.avis-header {
+  margin-bottom: 36px;
+}
+
+.avis-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.avis-card {
+  background: var(--black-card);
+  border: 1px solid var(--grey-border);
+  border-radius: var(--card-radius);
+  padding: 24px;
+}
+
+.avis-stars {
+  display: flex;
+  gap: 3px;
+  margin-bottom: 14px;
+}
+
+.avis-star {
+  color: var(--gold);
+  font-size: 14px;
+}
+
+.avis-text {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--white-90);
+  font-style: italic;
+  margin-bottom: 16px;
+}
+
+.avis-author {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--rose);
+}
+
+.avis-meta {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 11px;
+  color: var(--white-30);
+  margin-top: 2px;
+}
+
+
+/* ═══════════════════════════════════════════════════════════
+   5. À PROPOS
+   ═══════════════════════════════════════════════════════════ */
+.apropos {
+  padding: var(--section-py) var(--content-px);
+  background: var(--black);
+  text-align: center;
+}
+
+.apropos-text {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--white-60);
+  margin-top: 32px;
+  max-width: 340px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.apropos-text strong {
+  color: var(--white-90);
+  font-weight: 500;
+}
+
+.apropos-signature {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: 1px;
+  color: var(--gold);
+  margin-top: 28px;
+}
+
+
+/* ═══════════════════════════════════════════════════════════
+   6. CONTACT
+   ═══════════════════════════════════════════════════════════ */
+.contact {
+  padding: var(--section-py) var(--content-px);
+  background: var(--black-alt);
+  text-align: center;
+}
+
+.contact-header {
+  margin-bottom: 36px;
+}
+
+.contact-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 40px;
+}
+
+.contact-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px 24px;
+  min-height: 52px;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  border-radius: var(--btn-radius);
+  transition: all 0.3s ease;
+}
+
+.contact-btn--primary {
+  background: var(--violet);
+  color: var(--white);
+  border: 1px solid var(--violet);
+}
+
+.contact-btn--primary:active {
+  background: var(--violet-glow);
+}
+
+.contact-btn--outline {
+  background: transparent;
+  color: var(--white);
+  border: 1px solid var(--grey-border);
+}
+
+.contact-btn--outline:active {
+  border-color: var(--violet);
+}
+
+.contact-btn svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.contact-info {
+  margin-top: 36px;
+}
+
+.contact-address {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 14px;
+  color: var(--white-60);
+  line-height: 1.6;
+}
+
+.contact-address strong {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--white-90);
+  margin-bottom: 6px;
+}
+
+/* Map embed placeholder */
+.contact-map {
+  margin-top: 28px;
+  width: 100%;
+  height: 180px;
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  border: 1px solid var(--grey-border);
+}
+
+.contact-map iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  filter: grayscale(1) brightness(0.4) contrast(1.1);
+  transition: filter 0.4s ease;
+}
+
+.contact-map:active iframe {
+  filter: grayscale(0.3) brightness(0.6) contrast(1);
+}
+
+
+/* ═══════════════════════════════════════════════════════════
+   7. FOOTER
+   ═══════════════════════════════════════════════════════════ */
+.footer {
+  padding: 40px var(--content-px) calc(40px + 72px);
+  background: var(--black);
+  text-align: center;
+  border-top: 1px solid var(--white-10);
+}
+
+.footer-logo {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 20px;
+  letter-spacing: 6px;
+  color: var(--white-30);
+}
+
+.footer-text {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 11px;
+  color: var(--white-30);
+  margin-top: 10px;
+  letter-spacing: 0.5px;
+}
+
+.footer-legal {
+  font-family: var(--font-body);
+  font-weight: 200;
+  font-size: 10px;
+  color: rgba(255,255,255,0.15);
+  margin-top: 16px;
+}
+
+
+/* ═══════════════════════════════════════════════════════════
+   8. BOUTON FLOTTANT — INSTAGRAM DM
+   ═══════════════════════════════════════════════════════════ */
+.floating-btn {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 390px;
+  z-index: 90;
+  padding: 12px var(--content-px);
+  background: linear-gradient(to top, var(--black) 60%, transparent);
+  pointer-events: none;
+}
+
+.floating-btn a {
+  pointer-events: all;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 16px 24px;
+  min-height: 52px;
+  background: var(--violet);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border-radius: var(--btn-radius);
+  box-shadow: 0 -4px 30px rgba(107,63,160,0.3);
+  transition: all 0.3s ease;
+}
+
+.floating-btn a:active {
+  background: var(--violet-glow);
+  box-shadow: 0 -4px 40px rgba(107,63,160,0.5);
+}
+
+.floating-btn svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+
+/* ═══════════════════════════════════════════════════════════
+   ANIMATIONS
+   ═══════════════════════════════════════════════════════════ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(15px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes lineExpand {
+  to { width: 120px; }
+}
+
+@keyframes lineReveal {
+  to { opacity: 1; width: 60px; }
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.3; transform: scaleY(1); }
+  50%      { opacity: 0.8; transform: scaleY(1.3); }
+}
+</style>
+</head>
+<body>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     1. HERO
+     ═══════════════════════════════════════════════════════════ -->
+<section class="hero" id="accueil">
+  <div class="hero-content">
+    <div class="hero-logo-frame">
+      <div class="hero-logo">NΛIL<br>STUDIO</div>
+    </div>
+    <div class="hero-line"></div>
+    <div class="hero-subtitle">Design ongulaire</div>
+    <div class="hero-location">Le Moule · Guadeloupe</div>
+    <a href="https://ig.me/m/nail_studio_fwi" class="hero-cta" target="_blank" rel="noopener">
+      Réserver en ligne
+    </a>
+  </div>
+  <div class="hero-scroll">
+    <span>Découvrir</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     2. PRESTATIONS
+     ═══════════════════════════════════════════════════════════ -->
+<section class="prestations" id="prestations">
+  <div class="prestations-header reveal">
+    <div class="section-label">Nos prestations</div>
+    <div class="section-title">L'art du<br>détail</div>
+    <div class="section-divider"></div>
+  </div>
+
+  <div class="prestations-grid stagger">
+
+    <!-- Carte 1 -->
+    <div class="presta-card reveal">
+      <span class="presta-icon">💎</span>
+      <div class="presta-name">Pose Gel &<br>Résine</div>
+      <div class="presta-desc">Construction sur mesure pour des ongles solides, brillants et parfaitement sculptés. Tenue longue durée garantie.</div>
+      <a href="https://ig.me/m/nail_studio_fwi" class="presta-cta" target="_blank" rel="noopener">Réserver</a>
+    </div>
+
+    <!-- Carte 2 -->
+    <div class="presta-card reveal">
+      <span class="presta-icon">✨</span>
+      <div class="presta-name">Gel-X</div>
+      <div class="presta-desc">Extensions souples et naturelles, pose rapide sans limage agressif. Le choix idéal pour un résultat léger et élégant.</div>
+      <a href="https://ig.me/m/nail_studio_fwi" class="presta-cta" target="_blank" rel="noopener">Réserver</a>
+    </div>
+
+    <!-- Carte 3 -->
+    <div class="presta-card reveal">
+      <span class="presta-icon">🎨</span>
+      <div class="presta-name">Nail Art<br>sur mesure</div>
+      <div class="presta-desc">French revisitée, motifs créatifs, chromes, baby boomer, encapsulations… Chaque set est une pièce unique pensée pour vous.</div>
+      <a href="https://ig.me/m/nail_studio_fwi" class="presta-cta" target="_blank" rel="noopener">Réserver</a>
+    </div>
+
+    <!-- Carte 4 -->
+    <div class="presta-card reveal">
+      <span class="presta-icon">🤲</span>
+      <div class="presta-name">Combo Mains<br>& Pieds</div>
+      <div class="presta-desc">Manucure et pédicure complètes avec soin des cuticules, gommage et pose vernis ou gel pour des mains et pieds sublimés.</div>
+      <a href="https://ig.me/m/nail_studio_fwi" class="presta-cta" target="_blank" rel="noopener">Réserver</a>
+    </div>
+
+    <!-- Carte 5 -->
+    <div class="presta-card reveal">
+      <span class="presta-icon">👁️</span>
+      <div class="presta-name">Beauté du regard<br>& Strass dentaire</div>
+      <div class="presta-desc">Extensions de cils volume russe, rehaussement, teinture sourcils. Pose de strass et blanchiment dentaire pour un sourire lumineux.</div>
+      <a href="https://ig.me/m/nail_studio_fwi" class="presta-cta" target="_blank" rel="noopener">Réserver</a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     3. GALERIE
+     ═══════════════════════════════════════════════════════════ -->
+<section class="galerie" id="galerie">
+  <div class="galerie-header reveal">
+    <div class="section-label">Réalisations</div>
+    <div class="section-title">Notre<br>galerie</div>
+    <div class="section-divider"></div>
+  </div>
+
+  <div class="galerie-grid stagger">
+    <div class="galerie-item reveal">
+      <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=400&h=400&fit=crop&q=80" alt="Nail art design gel" loading="lazy">
+    </div>
+    <div class="galerie-item reveal">
+      <img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?w=400&h=400&fit=crop&q=80" alt="Pose french revisitée" loading="lazy">
+    </div>
+    <div class="galerie-item reveal">
+      <img src="https://images.unsplash.com/photo-1607779097040-26e80aa78e66?w=400&h=400&fit=crop&q=80" alt="Manucure gel couleur" loading="lazy">
+    </div>
+    <div class="galerie-item reveal">
+      <img src="https://images.unsplash.com/photo-1519014816548-bf5fe059798b?w=400&h=400&fit=crop&q=80" alt="Nail art créatif" loading="lazy">
+    </div>
+    <div class="galerie-item reveal">
+      <img src="https://images.unsplash.com/photo-1583542225715-473a32c9b0ef?w=400&h=400&fit=crop&q=80" alt="Ongles gel design" loading="lazy">
+    </div>
+    <div class="galerie-item reveal">
+      <img src="https://images.unsplash.com/photo-1571290274554-6a2eaa74d75a?w=400&h=400&fit=crop&q=80" alt="Pose résine nail art" loading="lazy">
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     4. AVIS CLIENTS
+     ═══════════════════════════════════════════════════════════ -->
+<section class="avis" id="avis">
+  <div class="avis-header reveal">
+    <div class="section-label">Témoignages</div>
+    <div class="section-title">Elles en<br>parlent</div>
+    <div class="section-divider"></div>
+  </div>
+
+  <div class="avis-list stagger">
+
+    <div class="avis-card reveal">
+      <div class="avis-stars">
+        <span class="avis-star">★</span><span class="avis-star">★</span><span class="avis-star">★</span><span class="avis-star">★</span><span class="avis-star">★</span>
+      </div>
+      <div class="avis-text">"Un travail impeccable à chaque visite. Mes ongles sont toujours magnifiques et la tenue est incroyable. Je ne vais nulle part ailleurs !"</div>
+      <div class="avis-author">Stéphanie M.</div>
+      <div class="avis-meta">Cliente régulière</div>
+    </div>
+
+    <div class="avis-card reveal">
+      <div class="avis-stars">
+        <span class="avis-star">★</span><span class="avis-star">★</span><span class="avis-star">★</span><span class="avis-star">★</span><span class="avis-star">★</span>
+      </div>
+      <div class="avis-text">"Le nail art est vraiment créatif et unique. Elle prend le temps de comprendre ce qu'on veut et le résultat dépasse toujours mes attentes."</div>
+      <div class="avis-author">Karine L.</div>
+      <div class="avis-meta">Nail art sur mesure</div>
+    </div>
+
+    <div class="avis-card reveal">
+      <div class="avis-stars">
+        <span class="avis-star">★</span><span class="avis-star">★</span><span class="avis-star">★</span><span class="avis-star">★</span><span class="avis-star">★</span>
+      </div>
+      <div class="avis-text">"Ambiance super agréable, pose gel parfaite qui dure des semaines. Le combo mains-pieds est un pur moment de détente. Je recommande à 100% !"</div>
+      <div class="avis-author">Vanessa D.</div>
+      <div class="avis-meta">Combo Mains & Pieds</div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     5. À PROPOS
+     ═══════════════════════════════════════════════════════════ -->
+<section class="apropos" id="apropos">
+  <div class="reveal">
+    <div class="section-label">À propos</div>
+    <div class="section-title">Passion<br>& précision</div>
+    <div class="section-divider"></div>
+  </div>
+  <div class="apropos-text reveal">
+    Bienvenue chez <strong>Nail Studio</strong>. Passionnée par l'art ongulaire, je crée chaque set comme une œuvre unique, adaptée à votre style et à vos envies. Installée au Moule, je vous accueille dans un espace chaleureux où <strong>qualité, hygiène et créativité</strong> sont au cœur de chaque prestation. Votre satisfaction est ma plus belle récompense.
+  </div>
+  <div class="apropos-signature reveal">— Nail Studio</div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     6. CONTACT
+     ═══════════════════════════════════════════════════════════ -->
+<section class="contact" id="contact">
+  <div class="contact-header reveal">
+    <div class="section-label">Rendez-vous</div>
+    <div class="section-title">Prenez<br>contact</div>
+    <div class="section-divider"></div>
+  </div>
+
+  <div class="contact-actions reveal">
+    <a href="https://ig.me/m/nail_studio_fwi" class="contact-btn contact-btn--primary" target="_blank" rel="noopener">
+      <!-- Instagram icon -->
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+        <circle cx="12" cy="12" r="5"/>
+        <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+      </svg>
+      Réserver via Instagram
+    </a>
+    <a href="https://www.instagram.com/nail_studio_fwi" class="contact-btn contact-btn--outline" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+        <polyline points="15 3 21 3 21 9"/>
+        <line x1="10" y1="14" x2="21" y2="3"/>
+      </svg>
+      Voir nos créations
+    </a>
+  </div>
+
+  <div class="contact-info reveal">
+    <div class="contact-address">
+      <strong>Nail Studio</strong>
+      69 rue Wilson<br>
+      97160 Le Moule, Guadeloupe
+    </div>
+  </div>
+
+  <div class="contact-map reveal">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3827.5!2d-61.3425!3d16.3333!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTbCsDE5JzU5LjkiTiA2McKwMjAnMzMuMCJX!5e0!3m2!1sfr!2sgp!4v1710000000000!5m2!1sfr!2sgp"
+      allowfullscreen=""
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="Localisation Nail Studio, Le Moule">
+    </iframe>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     7. FOOTER
+     ═══════════════════════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="footer-logo">NΛIL STUDIO</div>
+  <div class="footer-text">Design ongulaire · Le Moule, Guadeloupe</div>
+  <div class="footer-legal">© 2025 Nail Studio — Tous droits réservés</div>
+</footer>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     8. BOUTON FLOTTANT INSTAGRAM DM
+     ═══════════════════════════════════════════════════════════ -->
+<div class="floating-btn" id="floatingBtn">
+  <a href="https://ig.me/m/nail_studio_fwi" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+      <circle cx="12" cy="12" r="5"/>
+      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+    </svg>
+    Réserver maintenant
+  </a>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     SCRIPTS
+     ═══════════════════════════════════════════════════════════ -->
+<script>
+  // ── Scroll reveal avec IntersectionObserver ──
+  const revealElements = document.querySelectorAll('.reveal');
+
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.15,
+    rootMargin: '0px 0px -40px 0px'
+  });
+
+  revealElements.forEach(el => revealObserver.observe(el));
+
+
+  // ── Masquer le bouton flottant dans le hero ──
+  const floatingBtn = document.getElementById('floatingBtn');
+  const heroSection = document.querySelector('.hero');
+
+  const heroObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        floatingBtn.style.opacity = '0';
+        floatingBtn.style.pointerEvents = 'none';
+      } else {
+        floatingBtn.style.opacity = '1';
+        floatingBtn.style.pointerEvents = 'auto';
+      }
+    });
+  }, {
+    threshold: 0.4
+  });
+
+  heroObserver.observe(heroSection);
+
+  // Transition douce pour le bouton flottant
+  floatingBtn.style.transition = 'opacity 0.4s ease';
+</script>
+
+</body>
+</html>
